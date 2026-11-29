@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lantern</title>
+<meta name="description" content="A gentle, free app for hard days with food. It never counts anything, and it never gives up on you.">
+<meta property="og:title" content="Lantern">
+<meta property="og:description" content="A gentle, free app for hard days with food. It never counts anything.">
+<meta name="theme-color" content="#F6F0E6">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one calm column, a growing plant beside the promise, then who it's for, then the waitlist. */
+  :root {
+    --bg: #F6F0E6; --card: #FFFBF4; --ink: #38312A; --soft: #6B6157; --sage: #A8B89A; --sage-deep: #5F7354;
+    --clay: #DDB29A; --terra: #9A5638; --peach: #F2C4A8; --honey: #FFD696; --line: #E7DED0;
+    --serif: 'Fraunces', Georgia, serif; --sans: 'Nunito', -apple-system, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #2A2420; --card: #362E28; --ink: #F3EBDF; --soft: #C4B7A6; --sage-deep: #B5C7A6; --terra: #E8B496; --line: #4A3F36; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+  header { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.35rem; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .help-link { font-weight: 700; color: var(--terra); text-decoration: none; font-size: .95rem; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); margin: 0 0 16px; }
+  h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 0 0 12px; }
+  h3 { font-size: 1.15rem; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--soft); }
+  .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; padding-block: 24px 48px; }
+  .hero p.lead { font-size: 1.15rem; max-width: 34ch; }
+  .plant { width: 100%; max-width: 320px; margin: 0 auto; display: block; }
+  .plant svg { width: 100%; height: auto; display: block; }
+  .plant-cap { text-align: center; font-family: var(--serif); color: var(--soft); min-height: 1.6em; }
+  form.wait { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; max-width: 460px; }
+  form.wait input[type=email] { flex: 1 1 220px; min-width: 0; font: 1rem var(--sans); padding: 14px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
+  .btn { border: 0; border-radius: 999px; padding: 14px 22px; font: 700 1rem var(--sans); background: var(--sage-deep); color: #fff; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { .btn { color: #2A2420; } }
+  .age { flex-basis: 100%; display: flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--soft); }
+  .age input { width: 18px; height: 18px; accent-color: var(--sage-deep); }
+  .form-msg { flex-basis: 100%; font-weight: 700; min-height: 1.4em; }
+  .promises { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-block: 12px 48px; }
+  .card { background: var(--card); border-radius: 22px; padding: 22px; box-shadow: 0 6px 24px rgba(80,64,40,.07); }
+  .card .e { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+  section.band { padding-block: 40px; border-top: 1px solid var(--line); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .story { max-width: 62ch; }
+  .story p { font-family: var(--serif); font-size: 1.15rem; }
+  ul.clean { padding-left: 1.1em; margin: 0; } ul.clean li { margin: 4px 0; }
+  footer { padding-block: 36px 48px; border-top: 1px solid var(--line); font-size: .92rem; }
+  .lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+  .lines div { background: var(--card); border-radius: 14px; padding: 12px 14px; }
+  .lines b { display: block; }
+  a { color: var(--terra); }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 8px; padding-top: 8px; }
+    .hero .plant-col { order: -1; }
+    .plant { max-width: 220px; }
+    .promises, .two { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><img src="icon-192.png" alt="">Lantern</div>
+      <a class="help-link" href="#help">Need help right now?</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>A gentle app for hard days with food.</h1>
+        <p class="lead">Lantern never counts anything, never judges your plate, and never gives up on you, even if you disappear for a while.</p>
+        <p class="muted">Free, made by someone who's been there. Coming soon.</p>
+        <form class="wait" id="wait" novalidate>
+          <label for="email" class="muted" style="flex-basis:100%;font-weight:700">Get a note when it's ready</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn" type="submit">Join the waitlist</button>
+          <label class="age"><input type="checkbox" id="age13" required> I'm 13 or older</label>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="muted" style="font-size:.88rem">Just your email. No name, no age, nothing about your health. You'll hear from us once or twice, and you can leave any time.</p>
+      </div>
+      <div class="plant-col">
+        <div class="plant" id="plant" aria-hidden="true"></div>
+        <p class="plant-cap" id="plantCap">It grows a little every day you stop by.</p>
+      </div>
+    </section>
+
+    <section class="promises" aria-label="What Lantern promises">
+      <div class="card"><span class="e">🕯️</span><h3>Nothing to count</h3><p class="muted">No calories, no weights, no streaks, no scores. Ever.</p></div>
+      <div class="card"><span class="e">🌱</span><h3>A plant that never dies</h3><p class="muted">It grows each time you visit and stays grown, even after a hard week away.</p></div>
+      <div class="card"><span class="e">🏮</span><h3>Help one tap away</h3><p class="muted">A "Hold on" button on every screen, with breathing and real people to call or text.</p></div>
+    </section>
+
+    <section class="band">
+      <div class="two">
+        <div>
+          <h2>What's inside</h2>
+          <ul class="clean">
+            <li>A word for today, or a Bible verse if you'd like one</li>
+            <li>"I ate" with kind words, never comments on the food</li>
+            <li>Cozy little games for the hard hour after a meal</li>
+            <li>A jar of your own reasons, and letters to future you</li>
+            <li>Notes from people who get it, read by a real person first</li>
+          </ul>
+        </div>
+        <div class="story">
+          <h2>Why I made it</h2>
+          <p>When I was going through it, I didn't want help from anyone. Every app wanted me to track, log, and promise to do better.</p>
+          <p>So I built the one I wish I'd had: something quiet that's just there, and doesn't argue.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="two">
+        <div class="card">
+          <h3>For parents</h3>
+          <p class="muted">Lantern isn't treatment and doesn't replace your child's care team. It never shows numbers, has no direct messages, and every community note is read by a person before anyone sees it. The notes area is closed to under-13s.</p>
+        </div>
+        <div class="card">
+          <h3>For clinicians, counsellors and pastors</h3>
+          <p class="muted">We'd love your eyes on it before launch. Every line of wording is reviewed against eating disorder safe-messaging guidance. <a href="#" id="proLink">Get in touch</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer id="help">
+      <h2>Need help right now?</h2>
+      <p>You don't have to wait for an app. These are free and confidential (US):</p>
+      <div class="lines">
+        <div><b>988 Suicide &amp; Crisis Lifeline</b>Call or text 988, any time</div>
+        <div><b>Crisis Text Line</b>Text HOME to 741741, any time</div>
+        <div><b>ANAD Eating Disorder Helpline</b>1-888-375-7767</div>
+        <div><b>Emergency</b>Call 911 if you're in danger</div>
+      </div>
+      <p class="muted">Outside the US? <a href="https://findahelpline.com" rel="noopener">findahelpline.com</a> lists lines in your country.</p>
+      <p class="muted">Lantern is a companion, not treatment, and not a replacement for a doctor or care team. © Lantern</p>
+    </footer>
+  </div>
+
+  <script src="plant.js"></script>
+  <script>
+    // ---- Settings: fill these in (see docs/launch/PLAYBOOK.md, Week 1) ----
+    const FORM_ENDPOINT = 'https://formspree.io/f/xvkanvrv'; // Lantern waitlist (Formspree)
+    const CONTACT_EMAIL = 'lantern.gentleapp@gmail.com'; // your Lantern email
+
+    // Growing plant: a slow time-lapse from seed to full bloom, then it rests.
+    (function () {
+      const el = document.getElementById('plant'), cap = document.getElementById('plantCap');
+      if (!window.LanternPlant) return;
+      const lines = { 1: 'A seed, tucked in.', 3: 'Two little leaves.', 6: 'It keeps reaching.', 9: 'It bloomed.', 12: 'It never wilts.' };
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let s = reduce ? 12 : 1;
+      const draw = () => { el.innerHTML = LanternPlant.svg(s, 'lantern', 7, { label: 'A growing plant' }); if (lines[s]) cap.textContent = lines[s]; };
+      draw();
+      if (!reduce) { const t = setInterval(() => { s++; draw(); if (s >= 12) clearInterval(t); }, 900); }
+    })();
+
+    document.getElementById('proLink').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Lantern: I work with people with eating disorders');
+
+    document.getElementById('wait').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('formMsg');
+      const email = document.getElementById('email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'That email doesn\'t look quite right.'; return; }
+      if (!document.getElementById('age13').checked) { msg.textContent = 'Lantern\'s waitlist is for people 13 and older.'; return; }
+      if (!FORM_ENDPOINT) {
+        location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Lantern waitlist') + '&body=' + encodeURIComponent('Please add me to the Lantern waitlist.');
+        return;
+      }
+      msg.textContent = 'Adding you…';
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ email, list: 'waitlist' }) });
+        msg.textContent = r.ok ? 'You\'re on the list. We\'ll send one gentle note when it\'s ready. 🌱' : 'That didn\'t go through. Please try again in a moment.';
+        if (r.ok) e.target.reset();
+      } catch (err) { msg.textContent = 'That didn\'t go through. Please try again in a moment.'; }
+    });
+  </script>
+</body>
+</html>
