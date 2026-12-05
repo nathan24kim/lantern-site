@@ -21,7 +21,21 @@
     try { return Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || '{}')); }
     catch (e) { return Object.assign({}, defaults); }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode: fine */ } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { warnNoSave(); } }
+  // Can this browser keep things between visits? (Private browsing, blocked cookies and
+  // in-app browsers often can't.) If not, say so gently instead of quietly forgetting.
+  function canSave() {
+    try { localStorage.setItem('lantern.test', '1'); const ok = localStorage.getItem('lantern.test') === '1'; localStorage.removeItem('lantern.test'); return ok; }
+    catch (e) { return false; }
+  }
+  function warnNoSave() {
+    if (document.getElementById('saveWarn')) return;
+    const d = document.createElement('div');
+    d.id = 'saveWarn'; d.className = 'save-warn'; d.setAttribute('role', 'status');
+    d.innerHTML = '<b>This browser can\'t save your plant and reasons.</b> Open Lantern in Safari (not private browsing), then tap Share → Add to Home Screen, and open it from there. <button class="linkish" id="saveWarnClose">Okay</button>';
+    document.body.appendChild(d);
+    document.getElementById('saveWarnClose').onclick = () => d.remove();
+  }
 
   // ---------- helpers ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -968,6 +982,7 @@
   // ---------- start ----------
   if (!CFG.notesWall) { const w = document.querySelector('.tabs a[data-tab="wall"]'); if (w) w.remove(); }
   applyPrefs();
+  if (!canSave()) setTimeout(warnNoSave, 1600);
   if (S.onboarded) markVisit();
   route();
   initCreator();
