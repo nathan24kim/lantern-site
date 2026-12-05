@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lantern</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A gentle companion for hard days.">
+  <meta name="theme-color" content="#F6F0E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2A2420" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lantern">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1290x2796.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1179x2556.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1284x2778.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1170x2532.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1125x2436.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1242x2688.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/launch-828x1792.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1242x2208.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/launch-750x1334.png">
+  <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/launch-640x1136.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <svg class="splash-lantern" viewBox="0 0 100 120" aria-hidden="true">
+        <defs><radialGradient id="sg" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#FFD696" stop-opacity=".9"/><stop offset="1" stop-color="#FFD696" stop-opacity="0"/></radialGradient></defs>
+        <circle class="glow" cx="50" cy="68" r="50" fill="url(#sg)"/>
+        <path d="M34 26 a16 16 0 0 1 32 0" fill="none" stroke="#38312A" stroke-width="4" stroke-linecap="round"/>
+        <rect x="32" y="24" width="36" height="7" rx="3" fill="#38312A"/>
+        <rect x="28" y="30" width="44" height="66" rx="16" fill="#F2C4A8" stroke="#38312A" stroke-width="4"/>
+        <path class="flame" d="M50 50 C 58 62 58 72 50 78 C 42 72 42 62 50 50 Z" fill="#FFF0C8"/>
+        <rect x="26" y="94" width="48" height="8" rx="3" fill="#38312A"/>
+      </svg>
+      <p class="splash-text">Hi. Glad you're here.</p>
+    </div>
+  </div>
+
+  <header class="top">
+    <span class="brand" id="brand">Lantern</span>
+    <button class="hold-btn" id="holdBtn" aria-haspopup="dialog" aria-controls="help">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="6" width="12" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10c2 2.5 2 4.5 0 6-2-1.5-2-3.5 0-6z" fill="currentColor"/></svg>
+      <span>Hold on</span>
+    </button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabs" id="tabs" aria-label="Main">
+    <a href="#home" data-tab="home"><span class="ti">🏡</span><span>Today</span></a>
+    <a href="#ate" data-tab="ate"><span class="ti">🍽️</span><span>I ate</span></a>
+    <a href="#play" data-tab="play"><span class="ti">🎮</span><span>Play</span></a>
+    <a href="#jar" data-tab="jar"><span class="ti">🫙</span><span>Reasons</span></a>
+    <a href="#wall" data-tab="wall"><span class="ti">💌</span><span>Notes</span></a>
+    <a href="#more" data-tab="more"><span class="ti">☁️</span><span>More</span></a>
+  </nav>
+
+  <div class="sheet-backdrop" id="helpBackdrop" hidden></div>
+  <section class="sheet" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h2 id="helpTitle">Hold on. You're not alone in this.</h2>
+    <div class="breathe-mini">
+      <div class="breath-circle" aria-hidden="true"></div>
+      <p class="breath-label" aria-live="polite">Breathe in…</p>
+    </div>
+    <p class="help-prayer" id="helpPrayer" hidden></p>
+    <p class="help-reason" id="helpReason" hidden></p>
+    <h3>Talk to a real person</h3>
+    <ul class="help-list" id="helpList"></ul>
+    <p class="help-emerg" id="helpEmerg"></p>
+    <p class="help-more">Somewhere else? <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a> lists free, confidential lines in your country.</p>
+    <button class="btn ghost" id="helpClose">I'm okay for now</button>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="content.js"></script>
+  <script src="filter.js"></script>
+  <script src="games.js"></script>
+  <script src="scenes.js"></script>
+  <script src="plant.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

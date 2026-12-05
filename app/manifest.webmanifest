@@ -1,0 +1,21 @@
+{
+  "name": "Lantern",
+  "short_name": "Lantern",
+  "description": "A gentle companion for hard days.",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2A2420",
+  "theme_color": "#F6F0E6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Hold on", "short_name": "Hold on", "url": "./index.html?go=hold" },
+    { "name": "I just ate", "short_name": "I ate", "url": "./index.html?go=ate" },
+    { "name": "Today's kind thing", "short_name": "Today", "url": "./index.html?go=home" },
+    { "name": "My reasons", "short_name": "Reasons", "url": "./index.html?go=jar" }
+  ]
+}
